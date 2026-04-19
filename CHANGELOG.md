@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.1] - 2026-04-20
+### Changed
+- Removed external brand logo from README files and repository assets
+- Updated project header text to keep the repository as creator-owned branding
+
 ## [1.0.0] - 2026-04-20
 ### Added
 - Public-release repository hygiene and security hardening
@@ -11,7 +16,6 @@ All notable changes to this project are documented in this file.
 - Korean README improvements with feature-level run examples
 - AI auto-install prompt guide for Codex/Claude Code
 - Bilingual documentation (`README.md`, `README.en.md`)
-- Upstage logo asset in `docs/assets/upstage-logo.png`
 
 ### Changed
 - Platform guides aligned to latest Codex/Claude Code skill usage

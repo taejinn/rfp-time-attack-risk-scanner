@@ -1,7 +1,6 @@
 <div align="center">
-  <img src="docs/assets/upstage-logo.png" alt="Upstage Logo" width="92" />
   <h1>Doc Intent Capture</h1>
-  <p>Upstage API 기반 문서 분석·위험요소 정리·선택 캡처 스킬</p>
+  <p>문서 분석·위험요소 정리·선택 캡처 스킬</p>
   <p>
     <a href="README.md"><strong>한국어</strong></a> |
     <a href="README.en.md"><strong>English</strong></a>
@@ -122,7 +121,3 @@ python3 scripts/run_quality_gates.py
 ## 공개 저장소 원칙
 - 실제 고객 문서/민감 산출물은 포함하지 않음
 - 공개용 합성 샘플(`samples/public/demo_rfp.pdf`)만 포함
-
-## 로고/상표 안내
-- Upstage 로고 및 상표는 각 권리자에게 권리가 있습니다.
-- 이 저장소의 로고 이미지는 제품 연동 설명 목적이며, 공식 브랜드 정책을 우선합니다.

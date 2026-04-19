@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="docs/assets/upstage-logo.png" alt="Upstage Logo" width="92" />
   <h1>Doc Intent Capture</h1>
   <p>Document analysis, risk extraction, and selective capture powered by Upstage API</p>
   <p>
@@ -111,7 +110,3 @@ python3 scripts/run_quality_gates.py
 ## Public Repository Policy
 - No real client documents or sensitive output artifacts
 - Only synthetic sample included: `samples/public/demo_rfp.pdf`
-
-## Logo and Trademark Notice
-- Upstage logos and trademarks belong to their respective owners.
-- This repository includes the logo for integration/reference purposes only.
