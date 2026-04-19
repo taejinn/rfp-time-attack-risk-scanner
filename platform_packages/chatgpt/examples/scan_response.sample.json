@@ -1,0 +1,60 @@
+{
+  "go_no_go_recommendation": "No-Go",
+  "risk_factors": [
+    {
+      "category": "Qualification",
+      "content": "ISMS and GS certifications are required.",
+      "page_or_reference": "p.2"
+    },
+    {
+      "category": "Personnel",
+      "content": "At least 3 senior engineers must be on-site.",
+      "page_or_reference": "p.3"
+    },
+    {
+      "category": "Legal",
+      "content": "Delay penalties are uncapped.",
+      "page_or_reference": "p.4"
+    }
+  ],
+  "is_fact_checked": true,
+  "captures": {
+    "capture_count": 1,
+    "used_base64_categories": ["table", "paragraph", "heading1", "list"],
+    "captures_json": "/data/rfp/output/sample/captures.json",
+    "captures_markdown": "/data/rfp/output/sample/captures.md",
+    "captures": [
+      {
+        "file": "sample.hwp",
+        "page": 4,
+        "block_id": "29",
+        "category": "table",
+        "coordinates": [{"x": 0.11, "y": 0.25}],
+        "text_preview": "| 구분 | 평가 항목 |",
+        "image_path": "/data/rfp/output/sample/images/p004_table_29.jpg",
+        "table_csv_path": "/data/rfp/output/sample/tables/p004_table_29.csv",
+        "table_json_path": "/data/rfp/output/sample/tables/p004_table_29.json"
+      }
+    ],
+    "table_export_count": 1,
+    "table_exports": [
+      {
+        "block_id": "29",
+        "page": 4,
+        "csv_path": "/data/rfp/output/sample/tables/p004_table_29.csv",
+        "json_path": "/data/rfp/output/sample/tables/p004_table_29.json",
+        "column_count": 4,
+        "row_count": 5
+      }
+    ],
+    "selected_block_ids": ["29"],
+    "selection_applied": true,
+    "selection": {
+      "requested": "4페이지 평가 항목 표만 캡처",
+      "strategy": "upstage_chat+table_guard",
+      "reason": "Filtered to table element on page 4.",
+      "candidate_count": 39,
+      "selected_block_ids": ["29"]
+    }
+  }
+}

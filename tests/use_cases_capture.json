@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "name": "Selective Capture Use-Case Matrix",
+    "version": "2.0.0",
+    "description": "Public sample validation matrix for request-driven selective capture.",
+    "owner": "public-release"
+  },
+  "default_sample_files": [
+    "samples/public/demo_rfp.pdf"
+  ],
+  "use_cases": [
+    {
+      "id": "UC001",
+      "prompt": "표만 캡처해줘",
+      "tags": ["table-only", "baseline"],
+      "expect": {
+        "table_only": true
+      }
+    },
+    {
+      "id": "UC002",
+      "prompt": "4페이지 평가 항목 표만 캡처",
+      "tags": ["table-only", "page-constrained"],
+      "expect": {
+        "table_only": true
+      }
+    },
+    {
+      "id": "UC003",
+      "prompt": "없는키워드_절대없음_12345 캡처",
+      "tags": ["negative", "no-match"],
+      "expect": {
+        "require_empty": true
+      }
+    }
+  ]
+}
+

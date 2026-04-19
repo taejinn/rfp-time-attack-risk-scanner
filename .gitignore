@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local artifacts
+reports/
+.artifacts/
+
+# Internal-only sample corpora and generated outputs
+samples/hwp_bulk/
+samples/captures_lite*/
+samples/parse_views_lite*/
+samples/rfp_selective_capture_test*/
+samples/rfp_single_with_captures/
+samples/*results*.jsonl
+samples/*summary*.json
+
+# Keep only public synthetic sample
+samples/*
+!samples/public/
+!samples/public/demo_rfp.pdf
+

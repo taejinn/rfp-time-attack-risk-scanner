@@ -1,0 +1,21 @@
+{
+  "go_no_go_recommendation": "No-Go",
+  "risk_factors": [
+    {
+      "category": "Qualification",
+      "content": "RFP requires ISMS and GS certifications not currently held by the bidder.",
+      "page_or_reference": "Section 3.2"
+    },
+    {
+      "category": "Personnel",
+      "content": "At least three senior engineers are required for full-time on-site assignment.",
+      "page_or_reference": "Section 4.1"
+    },
+    {
+      "category": "Legal",
+      "content": "Delay penalties are uncapped and source IP ownership is transferred to the issuer.",
+      "page_or_reference": "Section 7.4"
+    }
+  ],
+  "is_fact_checked": true
+}

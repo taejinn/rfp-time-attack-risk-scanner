@@ -1,0 +1,289 @@
+openapi: 3.1.0
+info:
+  title: RFP Time-Attack & Risk Scanner API
+  version: 1.3.0
+  description: |
+    Thin API contract for wrapping the Upstage-based scanner in this repository.
+    This schema is aligned to bridge server models and `run_rfp_scanner` output shape.
+servers:
+  - url: https://your-rfp-api.example.com
+    description: Replace with your deployed bridge server URL.
+security:
+  - bearerAuth: []
+paths:
+  /scan:
+    post:
+      operationId: scanRfp
+      summary: Run full RFP scan pipeline
+      description: Runs parse, risk extraction, groundedness, and optional selective capture.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScanRequest'
+      responses:
+        '200':
+          description: Successful scan result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScanResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /capture/selective:
+    post:
+      operationId: selectiveCapture
+      summary: Capture only user-requested document elements
+      description: Runs selective capture and returns capture artifacts.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectiveCaptureRequest'
+      responses:
+        '200':
+          description: Successful selective capture result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SelectiveCaptureResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ScanRequest:
+      type: object
+      additionalProperties: false
+      required: [file_path]
+      properties:
+        file_path:
+          type: string
+          description: Absolute path of input `.hwp`, `.hwpx`, or `.pdf` file on the server. Must be under server allowlist (`BRIDGE_ALLOWED_ROOTS`).
+          example: /data/rfp/sample.hwp
+        capture_output_dir:
+          type: [string, 'null']
+          description: Optional absolute output directory under `BRIDGE_OUTPUT_ROOT`. If omitted and capture is requested, server auto-creates a safe directory.
+          example: /data/rfp/output
+        capture_request:
+          type: [string, 'null']
+          description: Optional user request for selective capture.
+          example: 4페이지 평가 항목 표만 캡처
+
+    SelectiveCaptureRequest:
+      type: object
+      additionalProperties: false
+      required: [file_path, capture_request]
+      properties:
+        file_path:
+          type: string
+          description: Absolute path under server allowlist (`BRIDGE_ALLOWED_ROOTS`).
+          example: /data/rfp/sample.hwp
+        capture_output_dir:
+          type: [string, 'null']
+          description: Optional absolute output directory under `BRIDGE_OUTPUT_ROOT`. If omitted, server auto-creates a safe directory.
+          example: /data/rfp/output
+        capture_request:
+          type: string
+          example: 2페이지 계약 조건 표만 캡처
+
+    RiskFactor:
+      type: object
+      additionalProperties: false
+      required: [category, content, page_or_reference]
+      properties:
+        category:
+          type: string
+          enum: [Qualification, Personnel, Legal]
+        content:
+          type: string
+        page_or_reference:
+          type: string
+
+    CaptureSelection:
+      type: object
+      additionalProperties: false
+      required: [requested, strategy, reason, candidate_count, selected_block_ids]
+      properties:
+        requested:
+          type: string
+        strategy:
+          type: string
+        reason:
+          type: string
+        candidate_count:
+          type: integer
+          minimum: 0
+        selected_block_ids:
+          type: array
+          items:
+            type: string
+
+    CaptureItem:
+      type: object
+      additionalProperties: false
+      required: [file, page, block_id, category, image_path]
+      properties:
+        file:
+          type: string
+        page:
+          type: integer
+          minimum: 0
+        block_id:
+          type: string
+        category:
+          type: string
+        coordinates:
+          description: Coordinate object returned by Upstage parse API.
+        text_preview:
+          type: string
+        image_path:
+          type: string
+        table_csv_path:
+          type: string
+        table_json_path:
+          type: string
+
+    TableExportItem:
+      type: object
+      additionalProperties: false
+      required: [block_id, page, csv_path, json_path, column_count, row_count]
+      properties:
+        block_id:
+          type: string
+        page:
+          type: integer
+        csv_path:
+          type: string
+        json_path:
+          type: string
+        column_count:
+          type: integer
+          minimum: 0
+        row_count:
+          type: integer
+          minimum: 0
+
+    CaptureResult:
+      type: object
+      additionalProperties: false
+      required:
+        - capture_count
+        - used_base64_categories
+        - captures_json
+        - captures_markdown
+        - captures
+        - table_export_count
+        - table_exports
+      properties:
+        capture_count:
+          type: integer
+          minimum: 0
+        used_base64_categories:
+          type: array
+          items:
+            type: string
+        captures_json:
+          type: string
+        captures_markdown:
+          type: string
+        captures:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaptureItem'
+        table_export_count:
+          type: integer
+          minimum: 0
+        table_exports:
+          type: array
+          items:
+            $ref: '#/components/schemas/TableExportItem'
+        selected_block_ids:
+          type: array
+          items:
+            type: string
+        selection_applied:
+          type: boolean
+        selection:
+          $ref: '#/components/schemas/CaptureSelection'
+
+    ScanResponse:
+      type: object
+      additionalProperties: false
+      required: [go_no_go_recommendation, risk_factors, is_fact_checked]
+      properties:
+        go_no_go_recommendation:
+          type: string
+          enum: [Go, No-Go]
+        risk_factors:
+          type: array
+          items:
+            $ref: '#/components/schemas/RiskFactor'
+        is_fact_checked:
+          type: boolean
+        captures:
+          $ref: '#/components/schemas/CaptureResult'
+
+    SelectiveCaptureResponse:
+      type: object
+      additionalProperties: false
+      required: [file_path, captures]
+      properties:
+        file_path:
+          type: string
+        captures:
+          $ref: '#/components/schemas/CaptureResult'
+
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [status, error_type, message]
+      properties:
+        status:
+          type: string
+          enum: [error]
+        error_type:
+          type: string
+        message:
+          type: string

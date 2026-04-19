@@ -1,0 +1,31 @@
+{
+  "scenarios": [
+    {
+      "id": "EVAL_CAPTURE_TABLE_ONLY",
+      "type": "capture",
+      "file_path": "samples/public/demo_rfp.pdf",
+      "capture_request": "표만 캡처해줘",
+      "expect": {
+        "table_only": true
+      }
+    },
+    {
+      "id": "EVAL_CAPTURE_PAGE_TABLE",
+      "type": "capture",
+      "file_path": "samples/public/demo_rfp.pdf",
+      "capture_request": "4페이지 평가 항목 표만 캡처",
+      "expect": {
+        "table_only": true
+      }
+    },
+    {
+      "id": "EVAL_RISK_GROUNDEDNESS",
+      "type": "risk",
+      "file_path": "samples/public/demo_rfp.pdf",
+      "expect": {
+        "require_risk_factors": true,
+        "require_grounded": true
+      }
+    }
+  ]
+}
