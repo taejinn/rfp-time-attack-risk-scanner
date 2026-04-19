@@ -1,29 +1,27 @@
-# Claude / Claude Code Registration Guide
+# Claude Code 적용 가이드
 
-## Bundle Source
-- Canonical bundle: `skills/rfp-time-attack-risk-scanner/`
-- Synced bundle: `platform_packages/claude/skills/rfp-time-attack-risk-scanner/`
-- Sync command: `python3 scripts/sync_platform_skills.py`
+최신 상세 가이드: `docs/PLATFORM_APPLY_GUIDE_KR.md`
 
-## Bundle Contents
-- `SKILL.md`
-- `scripts/run_scan.py`
-- `references/upstage-for-agents.md`
-- `examples/example-prompts.md`
-- `runtime/rfp_scanner.py`
+## 번들 경로
+- 원본: `skills/rfp-time-attack-risk-scanner/`
+- 동기화본: `platform_packages/claude/skills/rfp-time-attack-risk-scanner/`
+- 동기화 명령: `python3 scripts/sync_platform_skills.py`
 
-## Claude Code
-1. Add the bundle directory under your Claude Code skills path.
-2. Ensure `UPSTAGE_API_KEY` is configured.
-3. Verify with `/skills` and run a prompt:
-   - "Use skill rfp-time-attack-risk-scanner. 4페이지 표만 캡처해줘"
+## Claude Code 설치 경로 (권장)
+- 프로젝트 범위: `.claude/skills/rfp-time-attack-risk-scanner`
+- 사용자 범위: `~/.claude/skills/rfp-time-attack-risk-scanner`
 
-## Claude (Web / Project)
-1. Use the same bundle files in your project workspace.
-2. Confirm tool access to run `python3 scripts/run_scan.py <file_path>` from skill directory.
-3. Keep `runtime/rfp_scanner.py` bundled for portable execution.
+## 설치 예시
+```bash
+mkdir -p .claude/skills/rfp-time-attack-risk-scanner
+cp -R skills/rfp-time-attack-risk-scanner/* .claude/skills/rfp-time-attack-risk-scanner/
+```
 
-## Required Environment
-- Python 3.10+
-- `requests`
-- `UPSTAGE_API_KEY`
+## 호출 방식
+- 명시 호출: `/rfp-time-attack-risk-scanner samples/public/demo_rfp.pdf`
+- 자동 호출: 설명(description)과 일치하는 요청
+
+## 스모크 테스트
+```bash
+python3 .claude/skills/rfp-time-attack-risk-scanner/scripts/run_scan.py samples/public/demo_rfp.pdf --dummy
+```

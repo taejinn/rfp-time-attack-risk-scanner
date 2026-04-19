@@ -1,28 +1,27 @@
-# Codex Registration Guide
+# Codex 적용 가이드
 
-## Bundle Source
-- Canonical bundle: `skills/rfp-time-attack-risk-scanner/`
-- Synced bundle: `platform_packages/codex/skill/rfp-time-attack-risk-scanner/`
-- Sync command: `python3 scripts/sync_platform_skills.py`
+최신 상세 가이드: `docs/PLATFORM_APPLY_GUIDE_KR.md`
 
-## Bundle Contents
-- `SKILL.md`
-- `scripts/run_scan.py`
-- `references/upstage-for-agents.md`
-- `examples/example-prompts.md`
-- `runtime/rfp_scanner.py`
+## 번들 경로
+- 원본: `skills/rfp-time-attack-risk-scanner/`
+- 동기화본: `platform_packages/codex/skill/rfp-time-attack-risk-scanner/`
+- 동기화 명령: `python3 scripts/sync_platform_skills.py`
 
-## Install Steps
-1. Ensure `UPSTAGE_API_KEY` is configured in runtime environment.
-2. Place the bundle folder under the Codex skills directory.
-3. Trigger with prompts such as:
-   - "RFP 문서 리스크 요약해줘"
-   - "4페이지 표만 캡처해줘"
+## Codex 설치 경로 (권장)
+- 저장소 범위: `.agents/skills/rfp-time-attack-risk-scanner`
+- 사용자 범위: `~/.agents/skills/rfp-time-attack-risk-scanner`
 
-## Required Environment
-- Python 3.10+
-- `requests`
-- `UPSTAGE_API_KEY`
+## 설치 예시
+```bash
+mkdir -p .agents/skills/rfp-time-attack-risk-scanner
+cp -R skills/rfp-time-attack-risk-scanner/* .agents/skills/rfp-time-attack-risk-scanner/
+```
 
-## Smoke Prompt
-- "Use skill rfp-time-attack-risk-scanner and scan samples/public/demo_rfp.pdf"
+## 호출 방식
+- 명시 호출: `/skills` 확인 후 `$rfp-time-attack-risk-scanner`
+- 암시 호출: "RFP 리스크 요약", "표만 캡처" 같은 요청
+
+## 스모크 테스트
+```bash
+python3 .agents/skills/rfp-time-attack-risk-scanner/scripts/run_scan.py samples/public/demo_rfp.pdf --dummy
+```
